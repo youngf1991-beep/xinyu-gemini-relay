@@ -1,10 +1,1 @@
-name: test
-on: workflow_dispatch
-jobs:
-  test:
-    runs-on: ubuntu-latest
-    steps:
-      - run: curl -sS -w '\nHTTP:%{http_code}\n' https://xinyu-gemini-relay.onrender.com/health
-      - env:
-          RELAY_TOKEN: ${{ secrets.RELAY_TOKEN }}
-        run: curl -sS -w '\nHTTP:%{http_code}\n' -X POST https://xinyu-gemini-relay.onrender.com/v1/chat/completions -H "Authorization: Bearer $RELAY_TOKEN" -H 'Content-Type: application/json' -d '{"model":"gemini-3-flash","messages":[{"role":"user","content":"Reply with exactly: pong"}]}'
+{"name":"test","on":"push","jobs":{"test":{"runs-on":"ubuntu-latest","env":{"RELAY_TOKEN":"${{ secrets.RELAY_TOKEN }}"},"steps":[{"run":"curl -sS https://xinyu-gemini-relay.onrender.com/health; echo; curl -sS -w ' HTTP:%{http_code}' -X POST https://xinyu-gemini-relay.onrender.com/v1/chat/completions -H \"Authorization: Bearer $RELAY_TOKEN\" -H 'Content-Type: application/json' -d '{\"model\":\"gemini-3-flash\",\"messages\":[{\"role\":\"user\",\"content\":\"Reply with exactly: pong\"}]}'"}]}}}
