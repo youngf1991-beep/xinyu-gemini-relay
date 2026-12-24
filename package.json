@@ -1,0 +1,1 @@
+{"description":"Gemini OpenAI-compatible relay for Xinyu CoupleAI backend (Render Singapore)","engines":{"node":">=18"},"name":"xinyu-gemini-relay","private":true,"scripts":{"start":"node server.js"},"type":"module","version":"1.0.0"}
